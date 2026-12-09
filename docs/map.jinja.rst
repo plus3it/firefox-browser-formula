@@ -28,7 +28,7 @@ For formula users
 Quick start: configure per role and per DNS domain name values
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We will see a quick setup to configure the ``firefox`` formula for different DNS domain names and several roles.
+We will see a quick setup to configure the ``firefox-browser`` formula for different DNS domain names and several roles.
 
 For this example, I'll define 2 kinds of `fileserver`_ sources:
 
@@ -72,19 +72,19 @@ Create the file ``/etc/salt/master.d/fileserver.conf`` and restart the ``master`
     ...
 
 
-Create per DNS configuration for ``firefox`` formula
+Create per DNS configuration for ``firefox-browser`` formula
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Now, we can provides the per DNS domain name configuration files for the ``firefox`` formulas under ``/srv/salt/firefox/parameters/``.
+Now, we can provides the per DNS domain name configuration files for the ``firefox-browser`` formulas under ``/srv/salt/firefox-browser/parameters/``.
 
 We create the directory for ``dns:domain`` grain and we add a symlink for the ``domain`` grain which is extracted from the minion ``id``:
 
 .. code-block:: console
 
-    mkdir -p /srv/salt/firefox/parameters/dns:domain/
-    ln -s dns:domain /srv/salt/firefox/parameters/domain
+    mkdir -p /srv/salt/firefox-browser/parameters/dns:domain/
+    ln -s dns:domain /srv/salt/firefox-browser/parameters/domain
 
-We create a configuration for the DNS domain ``example.net`` in ``/srv/salt/firefox/parameters/dns:domain/example.net.yaml``:
+We create a configuration for the DNS domain ``example.net`` in ``/srv/salt/firefox-browser/parameters/dns:domain/example.net.yaml``:
 
 .. code-block:: yaml
 
@@ -93,7 +93,7 @@ We create a configuration for the DNS domain ``example.net`` in ``/srv/salt/fire
       config: /etc/template-formula-example-net.conf
     ...
 
-We create another configuration for the DNS domain ``example.com`` in the Jinja YAML template ``/srv/salt/firefox/parameters/dns:domain/example.com.yaml.jinja``:
+We create another configuration for the DNS domain ``example.com`` in the Jinja YAML template ``/srv/salt/firefox-browser/parameters/dns:domain/example.com.yaml.jinja``:
 
 .. code-block:: yaml
 
@@ -103,23 +103,23 @@ We create another configuration for the DNS domain ``example.com`` in the Jinja 
     ...
 
 
-Create per role configuration for ``firefox`` formula
+Create per role configuration for ``firefox-browser`` formula
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Now, we can provides the per role configuration files for the ``firefox`` formulas under ``/srv/salt/firefox/parameters/``.
+Now, we can provides the per role configuration files for the ``firefox-browser`` formulas under ``/srv/salt/firefox-browser/parameters/``.
 
 We create the directory for roles:
 
 .. code-block:: console
 
-    mkdir -p /srv/salt/firefox/parameters/roles
+    mkdir -p /srv/salt/firefox-browser/parameters/roles
 
 We will define 2 roles:
 
 - ``firefox/server``
 - ``firefox/client``
 
-We create a configuration for the role ``firefox/server`` in ``/srv/salt/firefox/parameters/roles/firefox/server.yaml``:
+We create a configuration for the role ``firefox/server`` in ``/srv/salt/firefox-browser/parameters/roles/firefox/server.yaml``:
 
 .. code-block:: yaml
 
@@ -128,7 +128,7 @@ We create a configuration for the role ``firefox/server`` in ``/srv/salt/firefox
       config: /etc/template-formula-server.conf
     ...
 
-We create another configuration for the role ``firefox/client`` in ``/srv/salt/firefox/parameters/roles/firefox/client.yaml``:
+We create another configuration for the role ``firefox/client`` in ``/srv/salt/firefox-browser/parameters/roles/firefox/client.yaml``:
 
 .. code-block:: yaml
 
@@ -236,7 +236,7 @@ And then, rename the directory:
 
 .. code-block:: console
 
-    mv /srv/salt/firefox/parameters/dns:domain/  '/srv/salt/firefox/parameters/dns!domain/'
+    mv /srv/salt/firefox-browser/parameters/dns:domain/  '/srv/salt/firefox-browser/parameters/dns!domain/'
 
 
 Format of configuration YAML files
